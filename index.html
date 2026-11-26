@@ -683,11 +683,22 @@
 </div>
 
 <script>
+// CẤU HÌNH BẬT/TẮT NHÓM ZALO:
+// - true  : Bật popup thông báo giới hạn (khóa không cho vào)
+// - false : Mở lại nhóm Zalo bình thường (khách bấm sẽ sang nhóm Zalo)
+var IS_ZALO_LOCKED = true;
+var ZALO_GROUP_URL = "https://zalo.me/g/duimjoanfvhku3iutrq9";
+
 // Xử lý modal thông báo Zalo
 function openZaloModal(e) {
   if (e) {
     if (e.preventDefault) e.preventDefault();
     if (e.stopPropagation) e.stopPropagation();
+  }
+  // Nếu nhóm được mở lại, tự động chuyển sang link Zalo
+  if (!IS_ZALO_LOCKED) {
+    window.open(ZALO_GROUP_URL, '_blank', 'noopener,noreferrer');
+    return false;
   }
   var modal = document.getElementById('zalo-modal');
   if (modal) {
